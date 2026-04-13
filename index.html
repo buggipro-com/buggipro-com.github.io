@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司網站</title>
+    <style>
+        :root {
+            --primary-color: #00877E;
+            --bg-light: #f4f7f6;
+            --text-dark: #2c3e50;
+            --text-gray: #7f8c8d;
+            --border-color: #ddd;
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; line-height: 1.6; color: var(--text-dark); background-color: #fff; font-size: 16px; }
+
+        /* 導覽列 */
+        header {
+            background: rgba(255, 255, 255, 0.98); height: 75px; display: flex; justify-content: space-between;
+            align-items: center; padding: 0 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            backdrop-filter: blur(8px);
+        }
+        
+        .logo { display: flex; align-items: center; height: 100%; }
+        .logo img { height: 55px; object-fit: contain; display: block; } 
+        
+        nav { display: flex; align-items: center; }
+        nav a { margin-left: 30px; text-decoration: none; color: var(--text-dark); font-weight: 600; transition: color 0.3s; font-size: 0.95rem; }
+        nav a:hover { color: var(--primary-color); }
+
+        .lang-btn { 
+            cursor: pointer; color: var(--primary-color); font-weight: bold; border: 2px solid var(--primary-color); 
+            padding: 5px 16px; border-radius: 20px; margin-left: 30px; transition: 0.3s; font-size: 0.9rem;
+        }
+        .lang-btn:hover { background: var(--primary-color); color: white; }
+
+        section { padding: 90px 5%; max-width: 1200px; margin: 0 auto; scroll-margin-top: 75px; }
+        section h2 { text-align: center; font-size: 2rem; margin-bottom: 10px; color: var(--text-dark); }
+        .section-subtitle { text-align: center; color: var(--text-gray); font-size: 1rem; margin-bottom: 40px; }
+
+        /* Hero 主視覺 */
+        #hero {
+            height: 85vh; 
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('main.png') center/cover;
+            color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; max-width: 100%; padding: 0 5%;
+        }
+        #hero h1 { font-size: 2.8rem; margin: 0 0 10px; font-weight: 800; letter-spacing: 1.5px; } 
+        #hero p { font-size: 1.25rem; font-weight: 300; }
+
+        /* 願景卡片設計 */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { 
+            padding: 40px 25px; 
+            background: #fff; 
+            border: none; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06); 
+            text-align: center; 
+            border-radius: 12px; 
+            transition: transform 0.3s, box-shadow 0.3s; 
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0,135,126,0.12); }
+        .card h3 { font-size: 1.3rem; color: var(--text-dark); margin-bottom: 12px; }
+        .card p { font-size: 1rem; color: #555; margin: 0; }
+        
+        .icon-img { height: 200px; margin-bottom: 20px; object-fit: contain; }
+
+        /* 核心產品 - 混合輪播圖設計 */
+        .product-section-wrapper { background-color: var(--bg-light); max-width: 100%; padding: 80px 0; }
+        #product { padding: 0 5%; border-bottom: none; }
+        
+        .product-flex { display: flex; flex-wrap: wrap; gap: 50px; align-items: center; }
+        
+        /* 圖片滑動外框 */
+        .product-image { 
+            flex: 1.2; min-width: 300px; height: 450px; background: #fff; border-radius: 12px; 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; 
+            overflow: hidden; position: relative; cursor: pointer; transition: transform 0.2s ease;
+        }
+        .product-image:active { transform: scale(0.99); }
+        .carousel-image-track { display: flex; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
+        .carousel-image-track img { flex-shrink: 0; width: 100%; height: 100%; object-fit: cover; }
+
+        /* 文字淡入淡出外框 */
+        .product-info { flex: 1; min-width: 300px; position: relative; }
+        .carousel-text-slide { display: none; animation: fadeEffect 0.8s ease-in-out; }
+        .carousel-text-slide.active { display: block; }
+        
+        @keyframes fadeEffect {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .product-info h3 { font-size: 2rem; color: var(--primary-color); margin-top: 0; margin-bottom: 15px; } 
+        .product-info p { font-size: 1rem; line-height: 1.8; margin-bottom: 20px; color: #444; text-align: justify; }
+
+        /* 輪播圖圓點指示器 */
+        .carousel-dots { display: flex; margin-top: 30px; gap: 15px; }
+        .dot { 
+            display: inline-block; width: 12px; height: 12px; 
+            border-radius: 50%; border: 2px solid var(--primary-color); 
+            cursor: pointer; transition: 0.3s; background-color: transparent; 
+        }
+        .dot.active, .dot:hover { background-color: var(--primary-color); }
+
+        /* 按鈕設計 */
+        .btn-primary { background: var(--primary-color); color: white; border: none; padding: 12px 30px; cursor: pointer; font-weight: bold; font-size: 1rem; border-radius: 6px; transition: 0.3s; text-decoration: none; display: inline-block; margin-top: 15px; }
+        .btn-primary:hover { background: #006b64; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,135,126,0.3); }
+
+        /* 服務項目 */
+        .service-banner { background: #fff; padding: 50px; border-radius: 16px; border-left: 12px solid var(--primary-color); margin-top: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
+        .service-banner h3 { font-size: 1.6rem; color: var(--text-dark); margin-top: 0; margin-bottom: 10px; }
+        .service-banner p { font-size: 1rem; color: #555; margin: 0; line-height: 1.8; text-align: justify; }
+
+        /* 最新消息 */
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+        .news-card { 
+            background: #fff; border-radius: 12px; padding: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            display: flex; flex-direction: column; text-align: left; transition: transform 0.3s; 
+            text-decoration: none; color: inherit;
+            cursor: pointer;
+        }
+        .news-card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(0,135,126,0.1); }
+        .news-img-wrap { height: 180px; overflow: hidden; border-radius: 8px; margin-bottom: 15px; background: #eee; }
+        .news-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .news-card:hover .news-img-wrap img { transform: scale(1.05); }
+        
+        .news-title { font-size: 1.15rem; margin: 0 0 10px; color: var(--text-dark); line-height: 1.4; font-weight: bold; }
+        .news-desc { font-size: 0.95rem; color: #555; margin-bottom: 15px; flex-grow: 1; text-align: justify; }
+        .news-link { margin-top: auto; padding-top: 15px; border-top: 1px solid #eaeaea; }
+        .news-link span { color: var(--primary-color); font-weight: bold; font-size: 0.95rem; transition: 0.2s; }
+        .news-card:hover .news-link span { color: #005a54; }
+
+        /* 頁尾 */
+        footer { background: #1a252f; color: #ecf0f1; padding: 80px 5% 50px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+        .footer-info { flex: 1.2; min-width: 300px; }
+        .footer-info h2 { font-size: 1.8rem; margin-top: 0; margin-bottom: 15px; color: white; }
+        .footer-info p { font-size: 0.95rem; color: #bdc3c7; line-height: 1.8; margin-bottom: 10px; }
+        
+        .contact-form { flex: 1; min-width: 300px; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 12px; }
+        input, textarea { width: 100%; margin-bottom: 15px; padding: 12px; border: 1px solid #34495e; background: #2c3e50; color: white; border-radius: 6px; box-sizing: border-box; font-family: inherit; font-size: 0.95rem; }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary-color); }
+        
+        @media (max-width: 992px) {
+            #hero h1 { font-size: 2.4rem; }
+            .product-flex { gap: 30px; }
+        }
+        @media (max-width: 768px) {
+            nav a { display: none; }
+            #hero h1 { font-size: 2rem; }
+            .product-image { height: 300px; }
+            .footer-info, .contact-form { width: 100%; flex: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img id="logo-img" src="中文logo.png" alt="Logo">
+        </div>
+        <nav>
+            <a href="#about" class="txt" data-zh="關於我們" data-en="About Us">關於我們</a>
+            <a href="#product" class="txt" data-zh="核心產品" data-en="Product">核心產品</a>
+            <a href="#service" class="txt" data-zh="服務項目" data-en="Services">服務項目</a>
+            <a href="#news" class="txt" data-zh="最新消息" data-en="News">最新消息</a>
+            <a href="#contact" class="txt" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
+            <div class="lang-btn" onclick="toggleLang()">EN / 中</div>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1 class="txt" data-zh="人類文明與自然共榮並進的未來" data-en="A Future Where Humanity and Nature Thrive Together">人類文明與自然共榮並進的未來</h1>
+        <p class="txt" data-zh="結合自動化技術和生物防治的專家" data-en="Experts in Automation & Biological Pest Control">結合自動化技術和生物防治的專家</p>
+    </section>
+
+    <section id="about">
+        <h2 class="txt" data-zh="關於我們" data-en="About Us">關於我們</h2>
+        <p class="section-subtitle txt" data-zh="作為自動化生產工廠及新技術產品化的推手" data-en="Driving automated production and the commercialization of new technologies">作為自動化生產工廠及新技術產品化的推手</p>
+        <div class="grid-3">
+            <div class="card">
+                <img src="vision_icon.png" alt="Vision" class="icon-img">
+                <h3 class="txt" data-zh="願景" data-en="Vision">願景</h3>
+                <p class="txt" data-zh="透過將永續生物防治的技術發揚光大，期許走向與自然共榮共存的未來。我們相信，農業發展不應以犧牲環境為代價，而是透過創新科技找到生態平衡點。" data-en="Promoting sustainable biocontrol technologies to achieve a future of co-prosperity with nature. We believe agricultural development should not come at the expense of the environment, but rather find ecological balance through innovative technology.">透過將永續生物防治的技術發揚光大，期許走向與自然共榮共存的未來。我們相信，農業發展不應以犧牲環境為代價，而是透過創新科技找到生態平衡點。</p>
+            </div>
+            <div class="card">
+                <img src="mission_icon.png" alt="Mission" class="icon-img">
+                <h3 class="txt" data-zh="使命" data-en="Mission">使命</h3>
+                <p class="txt" data-zh="將過去難以被落實的技術產品化，運用科技自動化技術實現更多生物防治技術。我們致力於將實驗室裡的尖端研究，轉化為實際應用的高效產品。" data-en="Commercializing previously difficult-to-implement technologies, using automation to realize more biocontrol solutions. We are dedicated to translating cutting-edge laboratory research into highly effective products for practical application.">將過去難以被落實的技術產品化，運用科技自動化技術實現更多生物防治技術。我們致力於將實驗室裡的尖端研究，轉化為實際應用的高效產品。</p>
+            </div>
+            <div class="card">
+                <img src="value_icon.png" alt="Value" class="icon-img">
+                <h3 class="txt" data-zh="核心價值" data-en="Core Values">核心價值</h3>
+                <p class="txt" data-zh="導入AI自動化重新解構傳統農業產品製程，透過科技克服現有的難點，讓好的技術真正能為世界所用。我們堅持科學實證，創造具有競爭力的永續價值。" data-en="Introducing AI automation to deconstruct traditional agricultural manufacturing, overcoming current hurdles so great technologies can truly serve the world. We uphold scientific evidence to create globally competitive, sustainable value.">導入AI自動化重新解構傳統農業產品製程，透過科技克服現有的難點，讓好的技術真正能為世界所用。我們堅持科學實證，創造具有競爭力的永續價值。</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="product-section-wrapper">
+        <section id="product">
+            <div class="product-flex">
+                <div class="product-image" onclick="manualNextSlide()" title="點擊切換下一張">
+                    <div class="carousel-image-track" id="carouselTrack">
+                        <img src="npv_image1.png" alt="核多角體病毒特性">
+                        <img id="npv-usage-img" src="npv_image2_tw.png" alt="作用機制與使用方法">
+                        <img src="granule_image.jpg" alt="獨家粒劑化技術">
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    
+                    <div class="carousel-text-slide active">
+                        <h3 class="txt" data-zh="核多角體病毒 (NPV)" data-en="Nucleopolyhedrovirus (NPV)">核多角體病毒 (NPV)</h3>
+                        <p class="txt" data-zh="核多角體病毒具備極高的致病力與專一性，僅針對單一標靶對象（如特定鱗翅目害蟲）起作用，完全不傷及蜜蜂、天敵昆蟲等益蟲，對生態環境極為友善。此技術已被世界衛生組織 (WHO) 等國際機構認可為低風險的安全生物農藥，是取代傳統化學農藥、實現環境永續的理想選擇。" data-en="NPV possesses extremely high pathogenicity and specificity, targeting only a single subject (such as specific Lepidopteran pests) without harming beneficial insects like bees. It is exceptionally eco-friendly. Recognized globally by institutions like the WHO as a safe, low-risk biopesticide, it is the ideal alternative to traditional chemical pesticides for environmental sustainability.">核多角體病毒具備極高的致病力與專一性，僅針對單一標靶對象（如特定鱗翅目害蟲）起作用，完全不傷及蜜蜂、天敵昆蟲等益蟲，對生態環境極為友善。此技術已被世界衛生組織 (WHO) 等國際機構認可為低風險的安全生物農藥，是取代傳統化學農藥、實現環境永續的理想選擇。</p>
+                        <div>
+                            <a href="SeMNPV-BV001 Technical Data Sheet.pdf" target="_blank" class="btn-primary txt" data-zh="下載技術手冊 (TDS)" data-en="Download TDS (PDF)">下載技術手冊 (TDS)</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-text-slide">
+                        <h3 class="txt" data-zh="作用機制與使用方法" data-en="Mechanism of Action & Usage">作用機制與使用方法</h3>
+                        <p class="txt" data-zh="將生物製劑噴灑於田間後，當目標害蟲將帶有病毒的葉片攝食入體內，病毒便會在腸道內突破防線使害蟲感染發病。害蟲死亡後，其體內會釋放數以億計的新病毒粒子進入自然環境，進一步感染田間的其他幼蟲，形成長效的二次傳染防護網。" data-en="After applying the biopesticide in the field, targeted pests ingest the virus-coated leaves. The virus breaches the midgut barrier, causing infection and pathogenesis. Upon death, the pest releases hundreds of millions of new viral particles into the environment, infecting other larvae and creating a long-lasting, secondary infection protective network.">將生物製劑噴灑於田間後，當目標害蟲將帶有病毒的葉片攝食入體內，病毒便會在腸道內突破防線使害蟲感染發病。害蟲死亡後，其體內會釋放數以億計的新病毒粒子進入自然環境，進一步感染田間的其他幼蟲，形成長效的二次傳染防護網。</p>
+                        <div>
+                            <a href="SeMNPV-BV001 Technical Data Sheet.pdf" target="_blank" class="btn-primary txt" data-zh="下載技術手冊 (TDS)" data-en="Download TDS (PDF)">下載技術手冊 (TDS)</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-text-slide">
+                        <h3 class="txt" data-zh="獨家粒劑化技術" data-en="Exclusive Granule Formulation">獨家粒劑化技術</h3>
+                        <p class="txt" data-zh="我們成功突破傳統液態製劑的限制，將病毒產品開發為專利「粒劑」型態。這項創新的配方不僅可於常溫下穩定保存數年，免除對冷鏈運輸的依賴，更因產品體積大幅縮小，顯著降低了全球物流運送與倉儲的成本。這項技術的突破，使得高規格的生物防治產品進行大規模商業化應用成為現實。" data-en="We have successfully overcome the limitations of traditional liquid formulations by developing our virus products into a patented 'granule' form. This innovative formulation can be stably stored at room temperature for years, eliminating the reliance on cold chain logistics. The significantly reduced product volume lowers global shipping and storage costs, making large-scale commercial application a reality.">我們成功突破傳統液態製劑的限制，將病毒產品開發為專利「粒劑」型態。這項創新的配方不僅可於常溫下穩定保存數年，免除對冷鏈運輸的依賴，更因產品體積大幅縮小，顯著降低了全球物流運送與倉儲的成本。這項技術的突破，使得高規格的生物防治產品進行大規模商業化應用成為現實。</p>
+                        <div>
+                            <a href="SeMNPV-BV001 Technical Data Sheet.pdf" target="_blank" class="btn-primary txt" data-zh="下載技術手冊 (TDS)" data-en="Download TDS (PDF)">下載技術手冊 (TDS)</a>
+                        </div>
+                    </div>
+
+                    <div class="carousel-dots">
+                        <span class="dot active" onclick="currentSlide(0)"></span>
+                        <span class="dot" onclick="currentSlide(1)"></span>
+                        <span class="dot" onclick="currentSlide(2)"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="service">
+        <h2 class="txt" data-zh="服務項目" data-en="Services">服務項目</h2>
+        <div class="service-banner">
+            <h3 class="txt" data-zh="病毒代工" data-en="Virus Contract Manufacturing">病毒代工</h3>
+            <p class="txt" data-zh="藉由導入先進的自動化AI技術與模組化產線設計，我們具備強大的生產擴充能力。不僅能有效將各地本土的優良病毒株「產品化」，更能依據客戶需求設立專門產線進行商業規模的量產。從實驗室的先期測試、製程優化，到大規模發酵與配方調製，我們提供標準化且具備高度彈性的一站式代工解決方案。" data-en="By integrating advanced automated AI technology and modular production line design, we possess strong production scalability. We can effectively commercialize excellent local virus strains and establish dedicated lines for commercial-scale mass production based on client needs. From preliminary lab testing and process optimization to large-scale fermentation and formulation, we provide a highly flexible, one-stop contract manufacturing solution.">藉由導入先進的自動化AI技術與模組化產線設計，我們具備強大的生產擴充能力。不僅能有效將各地本土的優良病毒株「產品化」，更能依據客戶需求設立專門產線進行商業規模的量產。從實驗室的先期測試、製程優化，到大規模發酵與配方調製，我們提供標準化且具備高度彈性的一站式代工解決方案。</p>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2 class="txt" data-zh="最新消息" data-en="Latest News">最新消息</h2>
+        <div class="news-grid">
+            
+            <a href="https://money.udn.com/money/story/11799/9392480" target="_blank" class="news-card">
+                <div class="news-img-wrap">
+                    <img src="news3.jpg" alt="導入AI優化量產">
+                </div>
+                <h4 class="news-title txt" data-zh="創業歸故里展成果，樸農生技導入AI優化量產" data-en="Punong Biotech Introduces AI for Optimized Production">創業歸故里展成果，樸農生技導入AI優化量產</h4>
+                <small style="color: var(--primary-color); font-weight: bold; display: block; margin-bottom: 8px;" class="txt" data-zh="2026.03.20" data-en="Mar 20, 2026">2026.03.20</small>
+                <p class="news-desc txt" data-zh="數位產業署舉辦創業歸故里計畫，創新團隊「樸農生技」成功將AI影像辨識技術導入生物農藥量產流程，提升生產穩定性，提供環境友善的病蟲害防治解方。" data-en="Punong Biotech successfully integrated AI image recognition into biopesticide mass production, enhancing stability and offering eco-friendly pest control.">數位產業署舉辦創業歸故里計畫，創新團隊「樸農生技」成功將AI影像辨識技術導入生物農藥量產流程，提升生產穩定性，提供環境友善的病蟲害防治解方。</p>
+                <div class="news-link">
+                    <span class="txt" data-zh="來源：經濟日報 ⭢" data-en="Source: Economic Daily News ⭢">來源：經濟日報 ⭢</span>
+                </div>
+            </a>
+
+            <a href="https://news.ltn.com.tw/news/life/breakingnews/4869829" target="_blank" class="news-card">
+                <div class="news-img-wrap">
+                    <img src="news1.jpg" alt="專治蔥蟲">
+                </div>
+                <h4 class="news-title txt" data-zh="專治蔥蟲！台灣首支病毒生物製劑防治率高達9成" data-en="Taiwan's First Viral Biopesticide Achieves 90% Efficacy">專治蔥蟲！台灣首支病毒生物製劑防治率高達9成</h4>
+                <small style="color: var(--primary-color); font-weight: bold; display: block; margin-bottom: 8px;" class="txt" data-zh="2024.11.20" data-en="Nov 20, 2024">2024.11.20</small>
+                <p class="news-desc txt" data-zh="農藥所成功研發針對青蔥大敵「甜菜夜蛾」的生物製劑。新技術將原本需冷藏的液體轉為可常溫保存的粒劑，對環境與人體無害，目前已技轉並籌備量產。" data-en="The new granule formulation targets beet armyworms. It can be stored at room temperature, is eco-friendly, and is preparing for mass production.">農藥所成功研發針對青蔥大敵「甜菜夜蛾」的生物製劑。新技術將原本需冷藏的液體轉為可常溫保存的粒劑，對環境與人體無害，目前已技轉並籌備量產。</p>
+                <div class="news-link">
+                    <span class="txt" data-zh="來源：自由時報 ⭢" data-en="Source: Liberty Times ⭢">來源：自由時報 ⭢</span>
+                </div>
+            </a>
+
+            <a href="https://academy.moa.gov.tw/YF/news.php?id=news_1732862535" target="_blank" class="news-card">
+                <div class="news-img-wrap">
+                    <img src="news2.png" alt="開啟本土病毒產業新篇章">
+                </div>
+                <h4 class="news-title txt" data-zh="青蔥抗蛾新突破！開啟本土病毒產業新篇章" data-en="A New Chapter for Local Viral Biopesticides">青蔥抗蛾新突破！開啟本土病毒產業新篇章</h4>
+                <small style="color: var(--primary-color); font-weight: bold; display: block; margin-bottom: 8px;" class="txt" data-zh="2024.11.20" data-en="Nov 20, 2024">2024.11.20</small>
+                <p class="news-desc txt" data-zh="「水分散性粒劑」突破冷鏈限制，可常溫保存長達9個月。透過與樸農生技合作，導入AI自動化量產系統，大幅降低90%人力成本，帶動永續農業發展。" data-en="The new granules break cold chain limits. Partnering with Punong Biotech to introduce AI automated production reduces labor costs by 90%.">「水分散性粒劑」突破冷鏈限制，可常溫保存長達9個月。透過與樸農生技合作，導入AI自動化量產系統，大幅降低90%人力成本，帶動永續農業發展。</p>
+                <div class="news-link">
+                    <span class="txt" data-zh="來源：農業部 ⭢" data-en="Source: MOA ⭢">來源：農業部 ⭢</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-info">
+            <h2 class="txt" data-zh="與我們聯絡" data-en="Contact Us">與我們聯絡</h2>
+            <p>
+                <strong><span class="txt" data-zh="地址" data-en="Address">地址</span>：</strong>
+                <span class="txt" data-zh="屏東縣長治鄉園西二路36號3樓" data-en="3F., No. 36, Yuanxi 2nd Rd., Changzhi Township, Pingtung County 908, Taiwan">屏東縣長治鄉園西二路36號3樓</span>
+            </p>
+            <p><strong><span class="txt" data-zh="電話" data-en="Phone">電話</span>：</strong> +886-8-7628233</p>
+            <p><strong>Email：</strong> buggipro@gmail.com</p>
+            
+            <div style="margin-top: 30px; border-radius: 12px; overflow: hidden; height: 220px; box-shadow: 0 5px 15px rgba(0,0,0,0.15);">
+                <iframe src="https://maps.google.com/maps?q=屏東縣長治鄉園西二路36號&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+        <div class="contact-form">
+            <form>
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <textarea rows="5" placeholder="Message"></textarea>
+                <button type="submit" class="btn-primary txt" data-zh="確認送出" data-en="Submit" style="width: 100%;">確認送出</button>
+            </form>
+        </div>
+    </footer>
+
+    <script>
+        let currentLang = 'zh';
+        const logoZh = "中文logo.png";
+        const logoEn = "英文logo.png";
+
+        // 更新此處：定義作用機制圖片的中英版本名稱
+        const npvUsageZh = "npv_image2_tw.png";
+        const npvUsageEn = "npv_image2_en.png";
+
+        function toggleLang() {
+            currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            
+            // 文字切換
+            document.querySelectorAll('.txt').forEach(el => {
+                const newText = el.getAttribute('data-' + currentLang);
+                if (newText) el.innerText = newText;
+            });
+            
+            // Logo 切換
+            document.getElementById('logo-img').src = (currentLang === 'zh') ? logoZh : logoEn;
+            
+            // 作用機制圖片切換
+            document.getElementById('npv-usage-img').src = (currentLang === 'zh') ? npvUsageZh : npvUsageEn;
+            
+            document.documentElement.lang = (currentLang === 'zh') ? 'zh-Hant' : 'en';
+        }
+
+        // 分離式輪播圖邏輯 (圖片滑動 + 文字淡入，擴增為 3 頁)
+        let slideIndex = 0;
+        let textSlides = document.querySelectorAll('.carousel-text-slide');
+        let dots = document.querySelectorAll('.dot');
+        let imageTrack = document.getElementById('carouselTrack');
+        let slideInterval;
+
+        function showSlides(n) {
+            textSlides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            slideIndex = n;
+            if (slideIndex >= textSlides.length) { slideIndex = 0; }
+            if (slideIndex < 0) { slideIndex = textSlides.length - 1; }
+            
+            textSlides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active');
+            
+            imageTrack.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+
+        function currentSlide(n) {
+            showSlides(n);
+            resetInterval();
+        }
+
+        function nextSlide() {
+            showSlides(slideIndex + 1);
+        }
+
+        function manualNextSlide() {
+            nextSlide();
+            resetInterval();
+        }
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 8000); 
+        }
+
+        resetInterval();
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司網站 - 帥阿姨架構版</title>
+    <style>
+        :root {
+            --primary-color: #00877E;
+            --text-dark: #333;
+            --bg-light: #f9f9f9;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { font-family: "PingFang TC", "Microsoft JhengHei", sans-serif; margin: 0; line-height: 1.6; color: var(--text-dark); }
+
+        /* 導覽列 RWD */
+        header {
+            background: white; height: 80px; display: flex; justify-content: space-between;
+            align-items: center; padding: 0 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo img { height: 50px; object-fit: contain; }
+        
+        nav { display: flex; align-items: center; }
+        nav a { margin: 0 15px; text-decoration: none; color: var(--text-dark); font-weight: 500; }
+        nav a:hover { color: var(--primary-color); }
+
+        .lang-btn { 
+            cursor: pointer; color: var(--primary-color); font-weight: bold; 
+            border: 2px solid var(--primary-color); padding: 5px 12px; border-radius: 20px;
+            transition: 0.3s; margin-left: 20px;
+        }
+        .lang-btn:hover { background: var(--primary-color); color: white; }
+
+        /* 區塊基礎 */
+        section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; scroll-margin-top: 80px; }
+
+        /* Hero 區塊 */
+        #hero {
+            height: 70vh; background: linear-gradient(rgba(0,135,126,0.8), rgba(0,135,126,0.8)), url('hero_bg.jpg') center/cover;
+            color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; max-width: 100%;
+        }
+        #hero h1 { font-size: 3rem; margin: 0; }
+        #hero p { font-size: 1.5rem; margin-top: 10px; }
+
+        /* 產品區塊 RWD (Flexbox) */
+        .product-flex { display: flex; gap: 40px; align-items: center; margin-top: 40px; }
+        .product-image { flex: 1.2; height: 400px; border: 2px dashed #ccc; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+        .product-info { flex: 1; }
+
+        /* RWD 媒體查詢 (手機版調整) */
+        @media (max-width: 768px) {
+            header { padding: 0 15px; }
+            nav a { display: none; } /* 手機版隱藏文字連結，只留語言切換 */
+            #hero h1 { font-size: 2rem; }
+            #hero p { font-size: 1.1rem; }
+            .product-flex { flex-direction: column; } /* 手機版圖文改上下排列 */
+            .product-image { width: 100%; height: 250px; }
+        }
+
+        /* 頁尾 */
+        footer { background: #222; color: white; padding: 60px 5%; display: flex; flex-wrap: wrap; justify-content: space-between; }
+        .footer-box { flex: 1; min-width: 300px; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img id="logo-img" src="中文logo.png" alt="Company Logo">
+        </div>
+        <nav>
+            <a href="#about" class="lang-txt" data-zh="關於我們" data-en="About Us">關於我們</a>
+            <a href="#product" class="lang-txt" data-zh="核心產品" data-en="Core Product">核心產品</a>
+            <a href="#contact" class="lang-txt" data-zh="聯絡我們" data-en="Contact">聯絡我們</a>
+            <div class="lang-btn" onclick="switchLang()">EN / 中</div>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1 class="lang-txt" data-zh="生物防治的開拓者" data-en="Pioneers in Biocontrol">生物防治的開拓者</h1>
+        <p class="lang-txt" data-zh="結合自動化技術和生物防治的專家" data-en="Experts in Automation & Biological Control">結合自動化技術和生物防治的專家</p>
+    </section>
+
+    <section id="product">
+        <div class="product-flex">
+            <div class="product-image">
+                <p>[Futureco 風格病毒圖]</p>
+            </div>
+            <div class="product-info">
+                <h2 class="lang-txt" data-zh="核多角體病毒 (NPV)" data-en="Nucleopolyhedrovirus (NPV)">核多角體病毒 (NPV)</h2>
+                <p class="lang-txt" 
+                   data-zh="專利自動化量產技術，提供最高品質的生物防治因子。" 
+                   data-en="Patented automated production for high-quality biocontrol agents.">
+                   專利自動化量產技術，提供最高品質的生物防治因子。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-box">
+            <h3 class="lang-txt" data-zh="聯絡我們" data-en="Contact Us">聯絡我們</h3>
+            <p>Address: Taipei, Taiwan</p>
+            <p>Email: service@company.com</p>
+        </div>
+        <div class="footer-box">
+            <p class="lang-txt" data-zh="© 2026 公司名稱 版權所有" data-en="© 2026 Company Name. All rights reserved.">© 2026 公司名稱 版權所有</p>
+        </div>
+    </footer>
+
+    <script>
+        let lang = 'zh';
+        const logoZh = "中文logo.png"; // 這裡填入你的檔案名稱
+        const logoEn = "英文logo.png";
+
+        function switchLang() {
+            lang = (lang === 'zh') ? 'en' : 'zh';
+            
+            // 切換文字
+            document.querySelectorAll('.lang-txt').forEach(el => {
+                el.innerText = el.getAttribute('data-' + lang);
+            });
+
+            // 切換 LOGO
+            document.getElementById('logo-img').src = (lang === 'zh') ? logoZh : logoEn;
+            
+            // 切換 HTML 語言標記 (對搜尋引擎有好處)
+            document.documentElement.lang = (lang === 'zh') ? 'zh-TW' : 'en';
+        }
+    </script>
+</body>
+</html>

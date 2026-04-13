@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司網站草案 - 平滑捲動加強版</title>
+    <style>
+        :root {
+            --primary-color: #00877E; 
+            --bg-light: #f8f9fa;
+            --text-dark: #333;
+            --border-color: #ddd;
+        }
+
+        /* 關鍵：讓全站點擊連結時用「滑」的過去 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #fff;
+        }
+
+        /* 修正捲動後標題被導覽列遮住的問題 */
+        section {
+            padding: 100px 20px; /* 增加上下間距 */
+            border-bottom: 1px solid #eee;
+            max-width: 1200px;
+            margin: 0 auto;
+            scroll-margin-top: 80px; 
+        }
+
+        .placeholder-box {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            border-radius: 8px;
+        }
+
+        /* 1. 導覽列 - 固定在最上方 */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 50px;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 2. 首頁主視覺 */
+        #hero {
+            height: 85vh; /* 讓首頁更有氣勢 */
+            background: linear-gradient(135deg, var(--primary-color), #005a54);
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 100%;
+            border: none;
+        }
+
+        #hero h1 { font-size: 3rem; margin-bottom: 10px; }
+
+        /* 3. 關於我們 */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .card {
+            padding: 40px 20px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        /* 4. 核心產品區塊 - 加大版 */
+        #product {
+            background-color: #fff;
+            padding: 140px 20px; /* 加大區塊垂直範圍 */
+        }
+
+        .product-flex {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .product-image { 
+            flex: 1.2; /* 圖片佔比稍微增加 */
+            height: 450px; /* 增加圖片高度高度 */
+        }
+
+        .product-info { 
+            flex: 1; 
+        }
+
+        .product-info h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .product-info ul {
+            padding-left: 20px;
+            font-size: 1.1rem;
+        }
+
+        .product-info li {
+            margin-bottom: 15px;
+        }
+
+        /* 5. 服務項目 */
+        .service-banner {
+            background: var(--bg-light);
+            padding: 60px;
+            border-radius: 20px;
+            border-left: 15px solid var(--primary-color);
+            margin-top: 30px;
+        }
+
+        /* 6. 最新消息 */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        /* 7. 頁尾 */
+        footer {
+            background: #222; /* 改用更深色的專業感 */
+            color: #eee;
+            padding: 80px 50px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-info, .contact-form { width: 45%; }
+        
+        input, textarea { 
+            width: 100%; 
+            margin-bottom: 15px; 
+            padding: 12px; 
+            border: 1px solid #444; 
+            background: #333; 
+            color: white;
+            border-radius: 4px;
+        }
+
+        button { 
+            background: var(--primary-color); 
+            color: white; 
+            border: none; 
+            padding: 12px 40px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        button:hover { background: #006b64; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">[LOGO預留區]</div>
+        <nav>
+            <a href="#about">關於我們</a>
+            <a href="#product">核心產品</a>
+            <a href="#service">服務項目</a>
+            <a href="#news">最新消息</a>
+            <a href="#contact">聯絡我們</a>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <h1>專注生物防治的創新領航者</h1>
+        <p style="font-size: 1.2rem;">透過核多角體病毒 (NPV) 技術，打造環境友善的農業未來</p>
+        <div style="margin-top: 30px;"><button onclick="location.href='#product'">了解 NPV 技術</button></div>
+    </section>
+
+    <section id="about">
+        <h2 style="text-align: center; font-size: 2rem;">關於我們</h2>
+        <div class="grid-3">
+            <div class="card">
+                <div class="placeholder-box" style="height: 80px; margin-bottom: 20px;">[Vision Icon]</div>
+                <h3>Vision 願景</h3>
+                <p>成為全球生物性農藥技術的領導標竿。</p>
+            </div>
+            <div class="card">
+                <div class="placeholder-box" style="height: 80px; margin-bottom: 20px;">[Mission Icon]</div>
+                <h3>Mission 使命</h3>
+                <p>提供高效、安全且無殘留的害蟲防治方案。</p>
+            </div>
+            <div class="card">
+                <div class="placeholder-box" style="height: 80px; margin-bottom: 20px;">[Value Icon]</div>
+                <h3>Value 核心價值</h3>
+                <p>科學嚴謹、環境永續、客戶共贏。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="product">
+        <div class="product-flex">
+            <div class="placeholder-box product-image">
+                <div style="text-align: center;">
+                    <p style="font-size: 1.5rem;">[NPV 病毒科學構造圖]</p>
+                    <p>Futureco Style: 乾淨、細緻、帶有標籤註解</p>
+                </div>
+            </div>
+            <div class="product-info">
+                <h3>核多角體病毒 (NPV)</h3>
+                <p>這是一種極具專一性的生物性防治因子，能精準打擊目標害蟲，而不傷及益蟲與環境。</p>
+                <ul>
+                    <li><strong>專一性極高：</strong> 只針對特定科別害蟲起作用。</li>
+                    <li><strong>穩定性強：</strong> 獨特的多角體結構能保護病毒抵禦環境壓力。</li>
+                    <li><strong>無抗藥性隱憂：</strong> 自然演化的防治機制，不易產生抗藥性。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="service">
+        <h2 style="margin-bottom: 30px;">代工量產服務</h2>
+        <div class="service-banner">
+            <h3>病毒量產代工 (Contract Manufacturing)</h3>
+            <p style="font-size: 1.1rem;">我們擁有專利的量產技術與符合標準的自動化設施，能協助客戶從實驗室規模快速接軌商業化量產。</p>
+            <div class="placeholder-box" style="height: 200px; margin-top: 20px;">[工廠生產規模示意圖]</div>
+        </div>
+    </section>
+
+    <section id="news">
+        <h2 style="text-align: center;">最新消息</h2>
+        <div class="news-grid">
+            <div class="card">
+                <div class="placeholder-box" style="height: 150px;">[新聞圖]</div>
+                <h4 style="margin: 15px 0 5px;">突破性量產技術發表</h4>
+                <small>2026.03.15</small>
+            </div>
+            <div class="card">
+                <div class="placeholder-box" style="height: 150px;">[新聞圖]</div>
+                <h4 style="margin: 15px 0 5px;">年度 ESG 永續獎項肯定</h4>
+                <small>2026.03.01</small>
+            </div>
+            <div class="card">
+                <div class="placeholder-box" style="height: 150px;">[新聞圖]</div>
+                <h4 style="margin: 15px 0 5px;">受邀參加國際生技大展</h4>
+                <small>2026.02.20</small>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-info">
+            <h2 style="color: white; margin-top: 0;">與我們聯絡</h2>
+            <p><strong>地址：</strong> 台北市大安區生技園區 X 號</p>
+            <p><strong>電話：</strong> +886-2-2345-6789</p>
+            <p><strong>信箱：</strong> service@biotech-npv.com</p>
+            <div class="placeholder-box" style="height: 150px; background: #444; color: #999; margin-top: 30px;">
+                [Google 地圖嵌入預留區]
+            </div>
+        </div>
+        <div class="contact-form">
+            <form>
+                <input type="text" placeholder="您的姓名 / 公司名稱" required>
+                <input type="email" placeholder="您的聯絡電子信箱" required>
+                <textarea rows="6" placeholder="請輸入您的諮詢內容..."></textarea>
+                <button type="submit">確認送出</button>
+            </form>
+        </div>
+    </footer>
+
+</body>
+</html>
