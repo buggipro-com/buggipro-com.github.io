@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>樸農生技Buggipro</title>
+    <title>樸農生技</title>
     <style>
         :root {
             --primary-color: #00877E;
@@ -73,7 +73,6 @@
         
         .product-flex { display: flex; flex-wrap: wrap; gap: 50px; align-items: center; }
         
-        /* 圖片滑動外框 */
         .product-image { 
             flex: 1.2; min-width: 300px; height: 450px; background: #fff; border-radius: 12px; 
             box-shadow: 0 8px 25px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center; 
@@ -83,7 +82,6 @@
         .carousel-image-track { display: flex; width: 100%; height: 100%; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); }
         .carousel-image-track img { flex-shrink: 0; width: 100%; height: 100%; object-fit: cover; }
 
-        /* 文字淡入淡出外框 */
         .product-info { flex: 1; min-width: 300px; position: relative; }
         .carousel-text-slide { display: none; animation: fadeEffect 0.8s ease-in-out; }
         .carousel-text-slide.active { display: block; }
@@ -96,7 +94,6 @@
         .product-info h3 { font-size: 2rem; color: var(--primary-color); margin-top: 0; margin-bottom: 15px; } 
         .product-info p { font-size: 1rem; line-height: 1.8; margin-bottom: 20px; color: #444; text-align: justify; }
 
-        /* 輪播圖圓點指示器 */
         .carousel-dots { display: flex; margin-top: 30px; gap: 15px; }
         .dot { 
             display: inline-block; width: 12px; height: 12px; 
@@ -105,16 +102,13 @@
         }
         .dot.active, .dot:hover { background-color: var(--primary-color); }
 
-        /* 按鈕設計 */
         .btn-primary { background: var(--primary-color); color: white; border: none; padding: 12px 30px; cursor: pointer; font-weight: bold; font-size: 1rem; border-radius: 6px; transition: 0.3s; text-decoration: none; display: inline-block; margin-top: 15px; }
         .btn-primary:hover { background: #006b64; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,135,126,0.3); }
 
-        /* 服務項目 */
         .service-banner { background: #fff; padding: 50px; border-radius: 16px; border-left: 12px solid var(--primary-color); margin-top: 30px; box-shadow: 0 8px 25px rgba(0,0,0,0.05); }
         .service-banner h3 { font-size: 1.6rem; color: var(--text-dark); margin-top: 0; margin-bottom: 10px; }
         .service-banner p { font-size: 1rem; color: #555; margin: 0; line-height: 1.8; text-align: justify; }
 
-        /* 最新消息 */
         .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
         .news-card { 
             background: #fff; border-radius: 12px; padding: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.05);
@@ -133,7 +127,6 @@
         .news-link span { color: var(--primary-color); font-weight: bold; font-size: 0.95rem; transition: 0.2s; }
         .news-card:hover .news-link span { color: #005a54; }
 
-        /* 頁尾 */
         footer { background: #1a252f; color: #ecf0f1; padding: 80px 5% 50px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
         .footer-info { flex: 1.2; min-width: 300px; }
         .footer-info h2 { font-size: 1.8rem; margin-top: 0; margin-bottom: 15px; color: white; }
@@ -275,7 +268,7 @@
                 </div>
                 <h4 class="news-title txt" data-zh="專治蔥蟲！台灣首支病毒生物製劑防治率高達9成" data-en="Taiwan's First Viral Biopesticide Achieves 90% Efficacy">專治蔥蟲！台灣首支病毒生物製劑防治率高達9成</h4>
                 <small style="color: var(--primary-color); font-weight: bold; display: block; margin-bottom: 8px;" class="txt" data-zh="2024.11.20" data-en="Nov 20, 2024">2024.11.20</small>
-                <p class="news-desc txt" data-zh="農藥所成功研發針對青蔥大敵「甜菜夜蛾」的生物製劑。新技術將原本需冷藏的液體轉為可常溫保存的粒劑，對環境與人體無害，目前已技轉並籌備量產。" data-en="The new granule formulation targets beet armyworms. It can be stored at room temperature, is eco-friendly, and is preparing for mass production.">農藥所成功研發針對青蔥大敵「甜菜夜蛾」的生物製劑。新技術將原本需冷藏的液體轉為可常溫保存的粒劑，對環境與人體無害，目前已技轉並籌備量產。</p>
+                <p class="news-desc txt" data-zh="農藥所成功研發針對青蔥大敵「甜菜夜蛾」的生物製劑。新技術將原本需冷藏的液體轉為可常溫保存的粒劑，對環境與人體無害，目前已技轉並籌備量產。" data-en="The new granule formulation targets beet armyworms. It can be stored at room temperature, is eco-friendly, and is preparing for mass production.">農藥所成功研發針對青蔥大敵「甜菜夜蛾」的生物製劑。新技術將原本需冷藏的體轉為可常溫保存的粒劑，對環境與人體無害，目前已技轉並籌備量產。</p>
                 <div class="news-link">
                     <span class="txt" data-zh="來源：自由時報 ⭢" data-en="Source: Liberty Times ⭢">來源：自由時報 ⭢</span>
                 </div>
@@ -324,13 +317,14 @@
         let currentLang = 'zh';
         const logoZh = "中文logo.png";
         const logoEn = "英文logo.png";
-
-        // 更新此處：定義作用機制圖片的中英版本名稱
         const npvUsageZh = "npv_image2_tw.png";
         const npvUsageEn = "npv_image2_en.png";
 
         function toggleLang() {
             currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+            
+            // 標題切換
+            document.title = (currentLang === 'zh') ? '樸農生技' : 'Buggipro';
             
             // 文字切換
             document.querySelectorAll('.txt').forEach(el => {
@@ -338,16 +332,13 @@
                 if (newText) el.innerText = newText;
             });
             
-            // Logo 切換
+            // Logo 與圖片切換
             document.getElementById('logo-img').src = (currentLang === 'zh') ? logoZh : logoEn;
-            
-            // 作用機制圖片切換
             document.getElementById('npv-usage-img').src = (currentLang === 'zh') ? npvUsageZh : npvUsageEn;
             
             document.documentElement.lang = (currentLang === 'zh') ? 'zh-Hant' : 'en';
         }
 
-        // 分離式輪播圖邏輯 (圖片滑動 + 文字淡入，擴增為 3 頁)
         let slideIndex = 0;
         let textSlides = document.querySelectorAll('.carousel-text-slide');
         let dots = document.querySelectorAll('.dot');
